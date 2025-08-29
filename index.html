@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GE Tournament — APK Download</title>
+  <meta name="description" content="Official download page for GE Tournament APK by Suraj Singh." />
+
+  <style>
+    /* Reset & base */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+      background: radial-gradient(1200px 600px at 50% -10%, #0f1220 10%, #070912 60%, #04060a 100%);
+      color: #e6e9ff;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: clamp(28px, 6vw, 56px);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin: 0;
+      line-height: 1.05;
+      background: conic-gradient(from 180deg at 50% 50%, #5bf, #8f7, #f6f, #5bf);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(91, 191, 255, 0.35));
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      opacity: 0.8;
+      margin: -6px 0 0;
+      font-size: clamp(14px, 2.6vw, 18px);
+    }
+
+    /* Neon Button */
+    .cta-wrap { display: grid; place-items: center; margin-top: 8px; }
+
+    .neon-btn {
+      --glow: 0 0 14px rgba(91,191,255,.6), 0 0 42px rgba(91,191,255,.35), 0 0 72px rgba(163,91,255,.25);
+      --ring: 0 0 0 2px rgba(91,191,255,.45) inset;
+      position: relative;
+      padding: 16px 28px;
+      font-size: clamp(16px, 2.8vw, 20px);
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-decoration: none;
+      color: #eaf6ff;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(18,28,48,.9), rgba(9,14,28,.9));
+      box-shadow: var(--ring), var(--glow);
+      border: 1px solid rgba(120,180,255,.25);
+      text-transform: uppercase;
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Inner running shine */
+    .neon-btn::before {
+      content: "";
+      position: absolute;
+      inset: -120% -40%;
+      background: radial-gradient(240px 60px at 50% 50%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%);
+      transform: rotate(15deg) translateX(-40%);
+      animation: sweep 2.2s linear infinite;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Outer glow pulse */
+    .neon-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 18px rgba(91,191,255,.35), 0 0 46px rgba(163,91,255,.25);
+      opacity: .7;
+      animation: breathe 2.4s ease-in-out infinite;
+      z-index: -2;
+    }
+
+    .neon-btn:hover { transform: translateY(-1px) scale(1.01); }
+    .neon-btn:active { transform: translateY(0) scale(0.99); }
+
+    @keyframes sweep {
+      0% { transform: rotate(15deg) translateX(-60%); }
+      100% { transform: rotate(15deg) translateX(60%); }
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: .55; }
+      50% { opacity: .95; }
+    }
+
+    /* Card */
+    .card {
+      margin-inline: auto;
+      max-width: 760px;
+      background: linear-gradient(180deg, rgba(15,18,32,.75), rgba(8,10,20,.75));
+      border: 1px solid rgba(120,180,255,.2);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .meta {
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      opacity: .9;
+      font-size: 14px;
+    }
+
+    .note {
+      font-size: 13px;
+      opacity: .8;
+    }
+
+    .footer {
+      margin-top: 8px;
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    .byline {
+      margin-top: 6px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-grid;
+      place-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(120,180,255,.25);
+      background: rgba(18,28,48,.35);
+      box-shadow: 0 0 30px rgba(91,191,255,.15) inset;
+      font-size: 12px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    /* Mobile spacing tweak */
+    @media (max-width: 420px) {
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1 class="title">GE Tournament</h1>
+      <p class="subtitle">Official APK download — fast, safe & direct.</p>
+    </header>
+
+    <section class="card">
+      <div class="meta">
+        <span class="badge" id="apkSize">APK • Calculating…</span>
+        <a class="neon-btn" id="downloadBtn" href="./ge-tournament.apk" download>Download APK</a>
+        <p class="note">If your browser warns you about APKs, choose “Keep” to continue. This file is provided by the app maker.</p>
+        <p class="byline">Maker: <strong>Suraj Singh</strong></p>
+      </div>
+      <p class="footer">Tip: On Android, after download completes, open the file and allow installs from your browser if prompted.</p>
+    </section>
+  </main>
+
+  <script>
+    // Display file size (if accessible)
+    async function getFileSizeReadable(url) {
+      try {
+        const res = await fetch(url, { method: 'HEAD' });
+        const size = res.headers.get('content-length');
+        if (!size) return null;
+        const i = Math.floor(Math.log(size) / Math.log(1024));
+        const num = (size / Math.pow(1024, i)).toFixed(2);
+        const units = ['B','KB','MB','GB','TB'];
+        return num + ' ' + units[i];
+      } catch (e) {
+        return null;
+      }
+    }
+
+    (async () => {
+      const badge = document.getElementById('apkSize');
+      const size = await getFileSizeReadable('./ge-tournament.apk');
+      if (size) badge.textContent = 'APK • ' + size;
+      else badge.textContent = 'APK • Ready';
+    })();
+  </script>
+</body>
+</html>
